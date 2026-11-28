@@ -4,9 +4,26 @@ import { AnimatePresence, motion } from "framer-motion";
 import { videoLinks } from "@/data/video";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FaArrowLeft, FaArrowRight, FaChevronDown, FaPlay, FaTimes } from "react-icons/fa";
+import {
+    FaArrowLeft,
+    FaArrowRight,
+    FaChevronDown,
+    FaPause,
+    FaPlay,
+    FaTimes,
+    FaVolumeMute,
+    FaVolumeUp,
+} from "react-icons/fa";
 
 type Video = (typeof videoLinks)[number];
+
+function formatTime(seconds: number) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60).toString().padStart(2, "0");
+    return `${minutes}:${remainingSeconds}`;
+}
 
 function OrientationIcon({ orientation }: { orientation: Video["orientation"] }) {
     return (
@@ -30,9 +47,17 @@ function Page() {
         [],
     );
     const carouselRefs = useRef<Record<string, HTMLDivElement | null>>({});
+    const videoRef = useRef<HTMLVideoElement | null>(null);
+    const controlsHideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const [activeIndexes, setActiveIndexes] = useState<Record<string, number>>({});
     const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
+    const [videoHasStarted, setVideoHasStarted] = useState(false);
     const [videoIsPlaying, setVideoIsPlaying] = useState(false);
+    const [videoControlsAreVisible, setVideoControlsAreVisible] = useState(true);
+    const [videoCurrentTime, setVideoCurrentTime] = useState(0);
+    const [videoDuration, setVideoDuration] = useState(0);
+    const [videoVolume, setVideoVolume] = useState(1);
+    const [videoIsMuted, setVideoIsMuted] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedOrientation, setSelectedOrientation] = useState<string>("16:9");
     const [orientationMenuIsOpen, setOrientationMenuIsOpen] = useState(false);
@@ -73,14 +98,23 @@ function Page() {
 
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") {
+                if (controlsHideTimeoutRef.current) {
+                    clearTimeout(controlsHideTimeoutRef.current);
+                    controlsHideTimeoutRef.current = null;
+                }
                 setSelectedVideo(null);
                 setVideoIsPlaying(false);
+                setVideoControlsAreVisible(true);
             }
         };
 
         window.addEventListener("keydown", handleKeyDown);
         return () => window.removeEventListener("keydown", handleKeyDown);
     }, [selectedVideo]);
+
+    useEffect(() => () => {
+        if (controlsHideTimeoutRef.current) clearTimeout(controlsHideTimeoutRef.current);
+    }, []);
 
     const scrollToVideo = (category: string, index: number) => {
         const carousel = carouselRefs.current[category];
@@ -115,13 +149,56 @@ function Page() {
     };
 
     const openVideo = (video: Video) => {
+        if (controlsHideTimeoutRef.current) {
+            clearTimeout(controlsHideTimeoutRef.current);
+            controlsHideTimeoutRef.current = null;
+        }
+        setVideoHasStarted(false);
         setVideoIsPlaying(false);
+        setVideoControlsAreVisible(true);
+        setVideoCurrentTime(0);
+        setVideoDuration(0);
+        setVideoVolume(1);
+        setVideoIsMuted(false);
         setSelectedVideo(video);
     };
 
     const closeVideo = () => {
+        if (controlsHideTimeoutRef.current) {
+            clearTimeout(controlsHideTimeoutRef.current);
+            controlsHideTimeoutRef.current = null;
+        }
         setSelectedVideo(null);
+        setVideoHasStarted(false);
         setVideoIsPlaying(false);
+        setVideoControlsAreVisible(true);
+        setVideoCurrentTime(0);
+    };
+
+    const clearControlsHideTimeout = () => {
+        if (!controlsHideTimeoutRef.current) return;
+        clearTimeout(controlsHideTimeoutRef.current);
+        controlsHideTimeoutRef.current = null;
+    };
+
+    const revealVideoControls = (autoHide = videoIsPlaying) => {
+        clearControlsHideTimeout();
+        setVideoControlsAreVisible(true);
+        if (autoHide) {
+            controlsHideTimeoutRef.current = setTimeout(() => {
+                setVideoControlsAreVisible(false);
+                controlsHideTimeoutRef.current = null;
+            }, 1000);
+        }
+    };
+
+    const toggleVideoControls = () => {
+        if (videoControlsAreVisible) {
+            clearControlsHideTimeout();
+            setVideoControlsAreVisible(false);
+        } else {
+            revealVideoControls();
+        }
     };
 
     return (
@@ -326,17 +403,40 @@ function Page() {
                             className="grid w-full max-w-6xl grid-rows-[auto_auto] gap-6 overflow-visible md:gap-8 lg:h-full lg:max-h-full lg:min-h-0 lg:grid-cols-2 lg:grid-rows-1 lg:overflow-hidden lg:items-stretch"
                         >
                             <div className="flex min-h-0 min-w-0 flex-col justify-start">
-                                <div className={`group relative mx-auto overflow-hidden rounded-[1.5rem] bg-neutral-900 md:rounded-[2rem] ${selectedVideo.orientation === "9:16"
+                                <div
+                                    className={`group relative mx-auto overflow-hidden rounded-[1.5rem] bg-neutral-900 md:rounded-[2rem] ${selectedVideo.orientation === "9:16"
                                         ? "aspect-[9/16] h-[55vh] w-auto max-w-full md:h-[65vh]"
                                         : "aspect-video w-full"
-                                    }`}>
-                                    {videoIsPlaying ? (
+                                    }`}
+                                    onMouseEnter={() => revealVideoControls()}
+                                    onMouseMove={() => revealVideoControls()}
+                                    onClick={() => {
+                                        if (videoHasStarted) toggleVideoControls();
+                                    }}
+                                >
+                                    {videoHasStarted ? (
                                         <video
+                                            ref={videoRef}
                                             src={selectedVideo.link}
                                             className="h-full w-full object-contain"
                                             autoPlay
-                                            controls
                                             playsInline
+                                            onPlay={() => {
+                                                setVideoIsPlaying(true);
+                                                revealVideoControls(true);
+                                            }}
+                                            onPause={() => {
+                                                setVideoIsPlaying(false);
+                                                clearControlsHideTimeout();
+                                                setVideoControlsAreVisible(true);
+                                            }}
+                                            onTimeUpdate={(event) => setVideoCurrentTime(event.currentTarget.currentTime)}
+                                            onLoadedMetadata={(event) => setVideoDuration(event.currentTarget.duration)}
+                                            onDurationChange={(event) => setVideoDuration(event.currentTarget.duration)}
+                                            onVolumeChange={(event) => {
+                                                setVideoVolume(event.currentTarget.volume);
+                                                setVideoIsMuted(event.currentTarget.muted);
+                                            }}
                                         />
                                     ) : (
                                         <>
@@ -347,7 +447,11 @@ function Page() {
                                             />
                                             <button
                                                 type="button"
-                                                onClick={() => setVideoIsPlaying(true)}
+                                                onClick={(event) => {
+                                                    event.stopPropagation();
+                                                    setVideoHasStarted(true);
+                                                    setVideoControlsAreVisible(true);
+                                                }}
                                                 className="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors hover:bg-black/25 focus-visible:outline-2 focus-visible:outline-white"
                                                 aria-label={`Play ${selectedVideo.title}`}
                                             >
@@ -356,6 +460,86 @@ function Page() {
                                                 </span>
                                             </button>
                                         </>
+                                    )}
+                                    {videoHasStarted && (
+                                        <motion.div
+                                            animate={{
+                                                opacity: videoControlsAreVisible ? 1 : 0,
+                                                y: videoControlsAreVisible ? 0 : 24,
+                                            }}
+                                            transition={{ duration: 0.25, ease: "easeOut" }}
+                                            aria-hidden={!videoControlsAreVisible}
+                                            inert={!videoControlsAreVisible}
+                                            onClick={(event) => event.stopPropagation()}
+                                            className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-4 pb-4 pt-12 text-white md:px-6 md:pb-5"
+                                            style={{ pointerEvents: videoControlsAreVisible ? "auto" : "none" }}
+                                        >
+                                            <input
+                                                type="range"
+                                                min="0"
+                                                max={videoDuration || 0}
+                                                step="0.1"
+                                                value={Math.min(videoCurrentTime, videoDuration || 0)}
+                                                onChange={(event) => {
+                                                    const nextTime = Number(event.currentTarget.value);
+                                                    if (videoRef.current) videoRef.current.currentTime = nextTime;
+                                                    setVideoCurrentTime(nextTime);
+                                                }}
+                                                className="mb-3 h-1.5 w-full cursor-pointer accent-white"
+                                                aria-label="Video position"
+                                            />
+                                            <div className="flex items-center gap-3 md:gap-4">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        const videoElement = videoRef.current;
+                                                        if (!videoElement) return;
+                                                        if (videoElement.paused) {
+                                                            void videoElement.play();
+                                                        } else {
+                                                            videoElement.pause();
+                                                        }
+                                                    }}
+                                                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+                                                    aria-label={videoIsPlaying ? "Pause video" : "Play video"}
+                                                >
+                                                    {videoIsPlaying ? <FaPause /> : <FaPlay className="ml-0.5" />}
+                                                </button>
+                                                <span className="shrink-0 font-Red-Hat-Display text-xs tabular-nums text-white/85">
+                                                    {formatTime(videoCurrentTime)} <span className="text-white/45">/</span> {formatTime(videoDuration)}
+                                                </span>
+                                                <div className="ml-auto flex items-center gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            const videoElement = videoRef.current;
+                                                            if (!videoElement) return;
+                                                            videoElement.muted = !videoElement.muted;
+                                                        }}
+                                                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+                                                        aria-label={videoIsMuted ? "Unmute video" : "Mute video"}
+                                                    >
+                                                        {videoIsMuted || videoVolume === 0 ? <FaVolumeMute /> : <FaVolumeUp />}
+                                                    </button>
+                                                    <input
+                                                        type="range"
+                                                        min="0"
+                                                        max="1"
+                                                        step="0.05"
+                                                        value={videoIsMuted ? 0 : videoVolume}
+                                                        onChange={(event) => {
+                                                            const nextVolume = Number(event.currentTarget.value);
+                                                            const videoElement = videoRef.current;
+                                                            if (!videoElement) return;
+                                                            videoElement.volume = nextVolume;
+                                                            videoElement.muted = nextVolume === 0;
+                                                        }}
+                                                        className="h-1 w-14 cursor-pointer accent-white md:w-20"
+                                                        aria-label="Video volume"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </motion.div>
                                     )}
                                 </div>
                                 <h2 className="my-5 px-5 text-center font-Red-Hat-Display text-2xl font-bold leading-tight md:text-3xl">
