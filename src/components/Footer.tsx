@@ -6,7 +6,7 @@ import { PiMicrosoftOutlookLogoFill } from "react-icons/pi";
 import { FaGithub } from "react-icons/fa";
 import { FaLinkedin } from "react-icons/fa";
 import { FaSquareXTwitter } from "react-icons/fa6";
-
+import { FaYoutube } from "react-icons/fa";
 
 function Footer() {
 
@@ -28,6 +28,7 @@ function Footer() {
                 <span onClick={() => navigate('https://www.linkedin.com/in/sudiptodas-developer')} className={`text-xl md:text-2xl lg:text-3xl text-white cursor-pointer`}><FaLinkedin /></span>
                 <span onClick={() => navigate('https://www.x.com/isudiptodas')} className={`text-xl md:text-2xl lg:text-3xl text-white cursor-pointer`}><FaSquareXTwitter /></span>
                 <span onClick={() => navigate('https://www.instagram.com/isudiptodas/')} className={`text-xl md:text-2xl lg:text-4xl text-white cursor-pointer`}><IoLogoInstagram /></span>
+                <span onClick={() => navigate('https://www.youtube.com/@triadmotion.cinema')} className={`text-xl md:text-2xl lg:text-4xl text-white cursor-pointer`}><FaYoutube /></span>
             </div>
         </>
     )
