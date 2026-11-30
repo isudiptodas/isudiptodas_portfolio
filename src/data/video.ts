@@ -165,35 +165,6 @@
     },
     {
         id: 6,
-        title: "Ram Sita - Diwali 2026",
-        description: `No matter how long the forest of struggle feels, no exile lasts forever. No darkness, no matter how deep, can withstand the quiet return of light.
-
-        As Shri Ram and Mata Sita return home after years of trial, let this Diwali remind you that every hardship has its end, every patience finds its peace, and every heart finds its way back to love and illumination.
-
-        May the glow of diyas wipe away your heavy days and mark the beginning of your softest, brightest, and happiest chapter yet. 
-        Happy Diwali
-        
-        MUSIC & COPYRIGHT NOTICE:
-        The music used in this video is copyrighted material, and I fully respect the rights of the original creators and copyright owners.
-
-        I have included proper credits for the songs in my video description and have not claimed ownership of any of the music. I am using these songs only as part of my own cinematic project to showcase my filmmaking, editing, and storytelling skills.
-
-        I have no intention to commercially use, sell, monetize, or claim ownership of these songs. I am also not trying to represent the music as my own work.
-        
-        CREDITS:
-        Song: Kesariya (from movie "Brahmastra")
-        Music - Pritam
-        Lyrics - Amitabh Bhattacharya
-        Singer - Arijit Singh, Antara Mitra
-        Label: Sony Music India`,
-        category: 'Experimental AI',
-        date: `November 9, 2026`,
-        orientation: `9:16`,
-        link: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/videos/ai-videos/ram-sita-diwali-2026.mp4`,
-        thumbnail: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/thumbnails/ram-sita-diwali-2026.jpeg`
-    },
-    {
-        id: 7,
         title: "Lanka Dahan",
         description: `A cinematic AI-generated short film inspired by the legendary episode of Lanka Dahan from the Ramayana.
 
