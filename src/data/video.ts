@@ -186,7 +186,7 @@
         Lyrics - Amitabh Bhattacharya
         Singer - Arijit Singh, Antara Mitra
         Label: Sony Music India`,
-        category: 'AI Filmmaking',
+        category: 'Experimental AI',
         date: `November 9, 2026`,
         orientation: `9:16`,
         link: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/videos/ai-videos/ram-sita-diwali-2026.mp4`,
