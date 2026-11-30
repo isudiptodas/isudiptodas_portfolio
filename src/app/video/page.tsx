@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
     FaArrowLeft,
-    FaArrowRight,
+    FaArrowRight, 
     FaChevronDown,
     FaPause,
     FaPlay,
@@ -26,17 +26,19 @@ function formatTime(seconds: number) {
 }
 
 function OrientationIcon({ orientation }: { orientation: Video["orientation"] }) {
+    const [width, height] = orientation.split(":").map(Number);
+    const shape = width === height ? "h-4 w-4" : width > height ? "h-3 w-5" : "h-5 w-3";
+
     return (
         <span
             aria-hidden="true"
-            className={`inline-block shrink-0 rounded-[2px] border border-current ${orientation === "16:9" ? "h-3 w-5" : "h-5 w-3"
-                }`}
+            className={`inline-block shrink-0 rounded-[2px] border border-current ${shape}`}
         />
     );
 }
 
 function Page() {
-    const orientations = ["16:9", "9:16"] as const;
+    const orientations = [...new Set(videoLinks.map((video) => video.orientation))];
     const categories = useMemo(
         () => [...new Set(videoLinks.map((video) => video.category))]
             .sort((first, second) => {
@@ -59,7 +61,7 @@ function Page() {
     const [videoVolume, setVideoVolume] = useState(1);
     const [videoIsMuted, setVideoIsMuted] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
-    const [selectedOrientation, setSelectedOrientation] = useState<string>("16:9");
+    const [selectedOrientation, setSelectedOrientation] = useState<string>(orientations[0] ?? "16:9");
     const [orientationMenuIsOpen, setOrientationMenuIsOpen] = useState(false);
 
     const filteredVideos = useMemo(() => {
