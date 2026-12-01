@@ -64,6 +64,7 @@ export const imageList = [
   "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/mgroad-afternoon-2.jpg",
   "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/mgroad-afternoon.jpg",
   "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/music.png",
+  "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/music-2.png",
   "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/park-street-afternoon.jpg",
   "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/perspective-1.jpg",
   "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/perspective-2.jpg",
