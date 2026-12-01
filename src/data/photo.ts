@@ -55,7 +55,6 @@ export const imageList = [
   "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/howrah-winter-morning.jpg",
   "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/kolkata-city.jpg",
   "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/kolkata-coffee.jpeg",
-  "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/kolkata-tram.jpg",
   "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/kumartuli-rain.jpg",
   "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/long-exposure.jpg",
   "https://pub-7e5a5d0488cc40258491be5801d9d865.r2.dev/maidan-morning-2.jpg",
