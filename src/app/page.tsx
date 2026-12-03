@@ -36,7 +36,8 @@ function page() {
     "DEVOPS",
     "AI/ML",
     "SYSTEM DESIGN",
-    "CINEMATOGRAPHY"
+    "CINEMATOGRAPHY",
+    "SOUND DESIGNING"
   ];
 
   return (

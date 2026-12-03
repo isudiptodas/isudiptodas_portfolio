@@ -21,7 +21,9 @@ function page() {
                 </div>
                 <div className={`w-[95%] h-auto py-5 mt-20 gap-6 overflow-auto`}>
                     <div className={`w-full h-auto flex flex-col justify-start items-center gap-2 mb-8`}>
-                        <p className={`w-auto select-none px-4 py-2 rounded-full border border-white/10 bg-zinc-900 text-white/60 font-Red-Hat-Display text-[8px] md:text-[12px] tracking-[0.2rem] uppercase`}>Full Stack Web Development Projects</p>
+                        <p className={`w-auto select-none px-4 py-2 rounded-full border border-white/10 bg-zinc-900 text-white/60 font-Red-Hat-Display text-[8px] md:text-[12px] tracking-[0.2rem] uppercase flex items-center gap-3`}>
+                         <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
+                        Full Stack Web Development Projects</p>
                     </div>
 
                     <div className={`w-auto px-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-items-center gap-6 pb-8`}>

@@ -22,7 +22,9 @@ function page() {
                 </div>
                 <div className={`w-[95%] h-auto py-5 mt-20 px-3`}>
                     <div className={`w-full px-3 h-auto flex flex-col justify-start items-center gap-2 mb-12`}>
-                        <p className={`w-auto select-none px-4 py-2 rounded-full border border-white/10 bg-zinc-900 text-white/60 font-Red-Hat-Display text-[8px] md:text-[12px] tracking-[0.2rem] uppercase`}>Extensions</p>
+                        <p className={`w-auto select-none px-4 py-2 rounded-full border border-white/10 bg-zinc-900 text-white/60 font-Red-Hat-Display text-[8px] md:text-[12px] tracking-[0.2rem] uppercase flex items-center gap-3`}>
+                         <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
+                        Extensions</p>
                         <p className={`w-full select-none mt-2 text-center text-white font-Red-Hat-Display font-semibold text-xl md:text-4xl xl:text-5xl`}>Enhanced productivity & development experience</p>
                     </div>
 

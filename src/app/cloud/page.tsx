@@ -22,7 +22,9 @@ function page() {
  
         <div className={`w-[95%] h-auto mt-20 md:mt-24 flex flex-col justify-start items-center`}>
           <div className={`w-full h-auto flex flex-col justify-start items-center gap-2 mb-8`}>
-            <p className={`w-auto select-none px-4 py-2 rounded-full border border-white/10 bg-zinc-900 text-white/60 font-Red-Hat-Display text-[8px] md:text-[12px] tracking-[0.2rem] uppercase`}>Cloud Projects</p>
+            <p className={`w-auto select-none px-4 py-2 rounded-full border border-white/10 bg-zinc-900 text-white/60 font-Red-Hat-Display text-[8px] md:text-[12px] tracking-[0.2rem] uppercase flex items-center gap-3`}>
+             <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
+            Cloud Projects</p>
             <p className={`w-full select-none mt-2 text-center text-white font-Red-Hat-Display font-semibold text-xl md:text-4xl xl:text-5xl`}>DevOps architecture work</p>
             <p className={`w-full select-none px-4 md:w-[60%] text-center text-white/55 font-Red-Hat-Display text-[8px] md:text-[12px] mt-2`}>Production focused cloud, container and deployment systems designed around automation, observability and scalable service delivery.</p>
           </div>

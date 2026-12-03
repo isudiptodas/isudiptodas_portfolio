@@ -85,13 +85,8 @@ function Page() {
             const categoryVideos = filteredVideos.filter((video) => video.category === category);
             if (!carousel) return;
 
-            const initialIndex = Math.floor(categoryVideos.length / 2);
-            const initialCard = carousel.querySelector<HTMLElement>(`[data-video-index="${initialIndex}"]`);
-            if (initialCard) {
-                carousel.scrollLeft = initialCard.offsetLeft
-                    - (carousel.clientWidth - initialCard.offsetWidth) / 2;
-            }
-            setActiveIndexes((current) => ({ ...current, [category]: initialIndex }));
+            carousel.scrollLeft = 0;
+            setActiveIndexes((current) => ({ ...current, [category]: 0 }));
         });
     }, [categories, filteredVideos]);
 
@@ -124,7 +119,9 @@ function Page() {
         if (!carousel || !card) return;
 
         carousel.scrollTo({
-            left: card.offsetLeft - (carousel.clientWidth - card.offsetWidth) / 2,
+            left: carousel.scrollLeft
+                + card.getBoundingClientRect().left
+                - carousel.getBoundingClientRect().left,
             behavior: "smooth",
         });
     };
@@ -133,13 +130,13 @@ function Page() {
         const carousel = carouselRefs.current[category];
         if (!carousel) return;
 
-        const carouselCenter = carousel.getBoundingClientRect().left + carousel.clientWidth / 2;
+        const carouselStart = carousel.getBoundingClientRect().left;
         const cards = Array.from(carousel.querySelectorAll<HTMLElement>("[data-video-index]"));
         if (cards.length === 0) return;
         const closestCard = cards.reduce((closest, card) => {
-            const cardCenter = card.getBoundingClientRect().left + card.clientWidth / 2;
-            const closestCenter = closest.getBoundingClientRect().left + closest.clientWidth / 2;
-            return Math.abs(cardCenter - carouselCenter) < Math.abs(closestCenter - carouselCenter)
+            const cardStart = card.getBoundingClientRect().left;
+            const closestStart = closest.getBoundingClientRect().left;
+            return Math.abs(cardStart - carouselStart) < Math.abs(closestStart - carouselStart)
                 ? card
                 : closest;
         });
@@ -209,8 +206,25 @@ function Page() {
                 ISUDIPTODAS
             </p>
 
-            <div className={`w-full mb-10 mt-24 flex justify-center items-center`}>
-                <div className="relative z-50 w-[90%] flex flex-col items-center justify-center gap-3 md:w-[80%] md:flex-row lg:w-[60%]">
+            <header className="mx-auto mt-24 w-[90%] max-w-6xl">
+                <div className={`w-full flex justify-center items-center mb-4`}>
+                    <p className="mb-4 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-Red-Hat-Display text-[9px] uppercase tracking-[0.22em] text-white/55 md:text-[10px]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
+                    Film &amp; video
+                </p>
+                </div>
+                <h1 className="font-Horizon text-3xl leading-tight text-white md:text-5xl">
+                    Stories in motion.
+                </h1>
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-Red-Hat-Display text-xs text-white/45 md:text-sm">
+                    <p>Cinematic experiments, short films, and moments captured along the way.</p>
+                    <span className="hidden h-1 w-1 rounded-full bg-white/35 md:block" />
+                    <p>{videoLinks.length} films</p>
+                </div>
+            </header>
+
+            <div className="mx-auto mb-10 mt-8 flex w-[90%] max-w-6xl items-center justify-start">
+                <div className="relative z-50 flex w-full flex-col items-start justify-start gap-3 md:flex-row">
                     <input
                         type="text"
                         value={searchQuery}
@@ -276,7 +290,7 @@ function Page() {
                 </div>
             </div>
 
-            <div className="mx-auto flex min-h-screen w-[95%] max-w-6xl flex-col items-center">
+            <div className="mx-auto flex min-h-screen w-[90%] max-w-6xl flex-col items-start">
                 <div className="w-full space-y-12 py-5 md:space-y-16">
                     {categories.map((category) => {
                         const categoryVideos = filteredVideos.filter((video) => video.category === category);
@@ -288,18 +302,18 @@ function Page() {
                         );
 
                         return (
-                            <section key={category} className={`w-full overflow-x-hidden flex flex-col justify-start items-center relative`}>
-                                <div className={`w-[10%] z-40 hidden md:block h-full absolute left-0 bottom-0 bg-gradient-to-r from-[#0b0b0b] to-transparent`} />
-                                <div className={`w-[10%] z-40 hidden md:block h-full absolute right-0 bottom-0 bg-gradient-to-l from-[#0b0b0b] to-transparent`} />
-
-                                <p className={`w-auto select-none px-4 py-2 rounded-full border border-white/10 bg-zinc-900 text-white/60 font-Red-Hat-Display text-[8px] md:text-[12px] tracking-[0.2rem] text-center uppercase`}>{category}</p>
-
-                                <div className="mx-auto mb-7 h-px w-[78%] bg-gradient-to-r from-transparent via-white/35 to-transparent md:mb-9" />
+                            <section key={category} className="relative flex w-full flex-col items-start justify-start overflow-x-hidden">
+                                <div className="mb-5 flex w-full items-center gap-4 md:mb-7">
+                                    <p className="select-none rounded-full border border-white/10 bg-zinc-900 px-4 py-2 text-center font-Red-Hat-Display text-[8px] uppercase tracking-[0.2rem] text-white/60 md:text-[12px]">
+                                        {category}
+                                    </p>
+                                    <div className="h-px flex-1 bg-gradient-to-r from-white/25 to-transparent" />
+                                </div>
 
                                 <div
                                     ref={(element) => { carouselRefs.current[category] = element; }}
                                     onScroll={() => updateActiveIndex(category)}
-                                    className="relative flex w-screen snap-x snap-mandatory items-center gap-3 overflow-x-auto overscroll-x-contain px-[12.5vw] py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-5 md:px-[25vw] lg:px-[30vw]"
+                                    className="relative flex w-full snap-x snap-mandatory items-start gap-3 overflow-x-auto overscroll-x-contain py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-5"
                                 >
                                     {categoryVideos.map((video, index) => (
                                         <motion.article
@@ -307,12 +321,11 @@ function Page() {
                                             data-video-index={index}
                                             initial={false}
                                             animate={{
-                                                scale: activeIndex === index ? 1 : 0.88,
-                                                opacity: activeIndex === index ? 1 : 0.62,
+                                                scale: 1,
+                                                opacity: 1,
                                             }}
                                             transition={{ type: "spring", stiffness: 260, damping: 28 }}
-                                            whileHover={{ scale: activeIndex === index ? 1.035 : 0.91 }}
-                                            className={`group relative shrink-0 snap-center cursor-pointer overflow-hidden rounded-xl bg-neutral-900 ${
+                                            className={`group relative shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-[#151515] p-2 shadow-lg shadow-black/20 transition-colors hover:border-white/25 ${
                                                 selectedOrientation === "9:16"
                                                     ? "w-[45vw] md:w-[28vw] lg:w-[22vw]"
                                                     : "w-[75vw] md:w-[50vw] lg:w-[40vw]"
@@ -337,11 +350,19 @@ function Page() {
                                                     </span>
                                                 </span>
                                             </button>
+                                            <div className="flex items-center justify-between gap-3 px-2 pb-2 pt-3">
+                                                <p className="min-w-0 flex-1 truncate font-Red-Hat-Display text-sm font-semibold text-white md:text-base">
+                                                    {video.title}
+                                                </p>
+                                                <span className="shrink-0 font-Red-Hat-Display text-[10px] text-white/45 md:text-xs">
+                                                    {video.date}
+                                                </span>
+                                            </div>
                                         </motion.article>
                                     ))}
                                 </div>
 
-                                <div className="mt-5 flex items-center justify-center gap-5">
+                                <div className="mt-5 flex items-center justify-start gap-5">
                                     <motion.button
                                         type="button"
                                         whileTap={{ scale: 0.9 }}
