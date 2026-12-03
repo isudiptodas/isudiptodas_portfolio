@@ -1,5 +1,5 @@
 export const designList = [
-  "https://pub-a81db0cf155e45c5a87e5a053e714a32.r2.dev/eco-friendly-marketing-flyer.png"
+  "https://pub-a81db0cf155e45c5a87e5a053e714a32.r2.dev/eco-friendly-marketing-flyer.png",
   "https://pub-a81db0cf155e45c5a87e5a053e714a32.r2.dev/ramayana-movie.jpg",
   "https://pub-a81db0cf155e45c5a87e5a053e714a32.r2.dev/dhoni-ipl-retirement.png",
   "https://pub-a81db0cf155e45c5a87e5a053e714a32.r2.dev/children-talent-2026.png",
