@@ -410,7 +410,7 @@ export default function ActivityWave({
   return (
     <div
       ref={containerRef}
-      className={`relative h-[440px] w-full overflow-hidden bg-white ${className}`}
+      className={`relative h-[560px] w-full overflow-hidden bg-white ${className}`}
     >
       <canvas
         ref={canvasRef}
