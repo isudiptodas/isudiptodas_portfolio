@@ -30,10 +30,7 @@ export default function ActivityWave({
 
     if (!canvas || !container) return;
 
-    const ctx = canvas.getContext("2d", {
-      alpha: true,
-      desynchronized: true,
-    });
+    const ctx = canvas.getContext("2d", { alpha: false });
 
     if (!ctx) return;
 
@@ -42,14 +39,13 @@ export default function ActivityWave({
     let time = 0;
     let animationFrame = 0;
     let lastFrame = 0;
+    let fpsInterval = 1000 / 40;
 
     let columns = 85;
     let rows = 34;
 
     let particles: Particle[] = [];
     let visible = true;
-
-    const FPS_INTERVAL = 1000 / 40;
 
     const mouse = {
       x: -1000,
@@ -64,25 +60,26 @@ export default function ActivityWave({
       width = rect.width;
       height = rect.height;
 
-      const dpr = Math.min(
-        window.devicePixelRatio || 1,
-        1.25
-      );
+      const isCompactDevice =
+        window.matchMedia("(pointer: coarse)").matches || width <= 640;
+      const dpr = Math.min(window.devicePixelRatio || 1, isCompactDevice ? 1 : 1.25);
 
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, width, height);
 
-      columns = Math.min(
-        110,
-        Math.max(55, Math.floor(width / 12))
-      );
-
-      rows = Math.min(
-        42,
-        Math.max(26, Math.floor(height / 12))
-      );
+      if (isCompactDevice) {
+        columns = Math.min(50, Math.max(24, Math.floor(width / 16)));
+        rows = Math.min(28, Math.max(16, Math.floor(height / 20)));
+        fpsInterval = 1000 / 30;
+      } else {
+        columns = Math.min(110, Math.max(55, Math.floor(width / 12)));
+        rows = Math.min(42, Math.max(26, Math.floor(height / 12)));
+        fpsInterval = 1000 / 40;
+      }
 
       particles = [];
 
@@ -179,7 +176,7 @@ export default function ActivityWave({
         return;
       }
 
-      if (timestamp - lastFrame < FPS_INTERVAL) {
+      if (timestamp - lastFrame < fpsInterval) {
         animationFrame = requestAnimationFrame(draw);
         return;
       }
@@ -195,7 +192,8 @@ export default function ActivityWave({
       mouse.strength +=
         ((mouse.active ? 1 : 0) - mouse.strength) * 0.055;
 
-      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, width, height);
 
       const positions = new Array(particles.length);
 
@@ -410,12 +408,12 @@ export default function ActivityWave({
   return (
     <div
       ref={containerRef}
-      className={`relative h-[560px] w-full overflow-hidden bg-white ${className}`}
+      className={`relative h-[500px] xl:h-[550px] w-full overflow-hidden bg-white ${className}`}
     >
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-30 h-full w-full"
+        className="pointer-events-none absolute inset-0 z-30 h-full w-full bg-white"
       />
 
       <div className="pointer-events-none absolute inset-0 z-40 flex flex-col items-center justify-center gap-5">
