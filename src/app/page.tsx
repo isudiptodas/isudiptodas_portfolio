@@ -105,7 +105,7 @@ function page() {
           </div>
 
           {/* selected works */}
-          <div className={`w-full bg-white h-auto flex flex-col justify-start items-center pt-10`}>
+          <div className={`w-full bg-white h-auto flex flex-col justify-start items-center pt-10 pb-10`}>
             <motion.h1 initial={{ filter: "blur(20px)" }} whileInView={{ filter: "blur(0px)" }} transition={{ delay: 0.3, duration: 0.4, ease: "easeInOut" }} viewport={{ once: true }} className={`w-full text-center px-5 text-black font-Horizon text-2xl md:text-4xl xl:text-6xl`}>SELECTED WORKS</motion.h1>
 
             <div className={`w-full px-3 lg:px-6 h-auto mt-5 md:mt-10 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 justify-items-center gap-4`}>

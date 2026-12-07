@@ -18,6 +18,24 @@
   src: url("/fonts/RedHatDisplayRegular.ttf") format("truetype");
 }
 
+.activity-wave-hover-blend {
+  top: 0;
+  left: 0;
+  width: 96px;
+  height: 96px;
+  background: white;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 180ms ease-out, opacity 120ms ease-out;
+}
+
+.activity-wave-hover-target:hover .activity-wave-hover-blend {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
 @theme {
   --font-Hatton-Medium: "HattonMedium", sans-serif;
   --font-Horizon: "Horizon", sans-serif;

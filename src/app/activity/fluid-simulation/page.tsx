@@ -83,14 +83,23 @@ uniform vec3 uRippleData[20];
 uniform int uRippleCount;
 
 void main() {
-    // Fill the camera frame. Mobile/tablet devices request a portrait stream;
-    // if a device only provides landscape video, cover-crop its sides rather
-    // than leaving a black band at the top or bottom.
+    // On portrait screens, preserve the full camera frame instead of zoom-cropping it.
     float canvasAspect = uResolution.x / max(uResolution.y, 1.0);
     float videoAspect = uVideoResolution.x / max(uVideoResolution.y, 1.0);
     vec2 videoUv = vUv;
+    bool insideVideo = true;
 
-    if (canvasAspect > videoAspect) {
+    if (canvasAspect < 1.0 && canvasAspect > videoAspect) {
+        float visibleWidth = videoAspect / canvasAspect;
+        float margin = (1.0 - visibleWidth) * 0.5;
+        insideVideo = vUv.x >= margin && vUv.x <= 1.0 - margin;
+        videoUv.x = (vUv.x - margin) / visibleWidth;
+    } else if (canvasAspect < 1.0) {
+        float visibleHeight = canvasAspect / videoAspect;
+        float margin = (1.0 - visibleHeight) * 0.5;
+        insideVideo = vUv.y >= margin && vUv.y <= 1.0 - margin;
+        videoUv.y = (vUv.y - margin) / visibleHeight;
+    } else if (canvasAspect > videoAspect) {
         float visibleHeight = videoAspect / canvasAspect;
         videoUv.y = (vUv.y - (1.0 - visibleHeight) * 0.5) / visibleHeight;
     } else {
@@ -147,7 +156,7 @@ void main() {
     float r = texture(uVideo, clamp(redUv, 0.001, 0.999)).r;
     float g = texture(uVideo, clamp(warpedUv, 0.001, 0.999)).g;
     float b = texture(uVideo, clamp(blueUv, 0.001, 0.999)).b;
-    vec3 original = vec3(r, g, b);
+    vec3 original = insideVideo ? vec3(r, g, b) : vec3(0.0);
 
     // Only hand-generated ripple events create highlights. This removes the
     // static repeating blue grid that was previously visible over the feed.
@@ -160,7 +169,7 @@ void main() {
     vec3 color = original + vec3(0.22, 0.38, 0.43) * highlight * 0.10;
     color += vec3(0.08, 0.18, 0.22) * rippleStrength * 0.022;
 
-    fragColor = vec4(color, 1.0);
+    fragColor = insideVideo ? vec4(color, 1.0) : vec4(0.0, 0.0, 0.0, 1.0);
 }`;
 
 function makeProgram(gl: WebGL2RenderingContext, fragment: string) {
@@ -739,6 +748,7 @@ export default function FluidSimulationPage() {
                 audio: false,
                 video: {
                     facingMode: { ideal: "user" },
+                    aspectRatio: { ideal: mobileDevice ? 9 / 16 : 16 / 9 },
                     width: { ideal: mobileDevice ? 720 : 1280 },
                     height: { ideal: mobileDevice ? 1280 : 720 },
                     frameRate: { ideal: 30 },

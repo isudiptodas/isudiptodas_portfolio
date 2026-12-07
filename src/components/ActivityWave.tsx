@@ -22,6 +22,7 @@ export default function ActivityWave({
 }: ActivityWaveProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const hoverCircleRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -417,17 +418,41 @@ export default function ActivityWave({
         className="pointer-events-none absolute inset-0 z-30 h-full w-full"
       />
 
-      <div className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center">
-        <a
-          href={href}
-          className="pointer-events-auto group inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white/85 px-7 py-3.5 text-sm font-medium text-neutral-800 shadow-[0_4px_25px_rgba(0,0,0,0.08)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white hover:shadow-[0_8px_35px_rgba(0,0,0,0.13)]"
-        >
-          Explore Activities
+      <div className="pointer-events-none absolute inset-0 z-40 flex flex-col items-center justify-center gap-5">
+        
+        <h1 className={`text-3xl md:text-5xl xl:text-6xl font-bold w-full text-center px-5`}>A little more to explore</h1>
+        <p className={`w-full md:w-[60%] px-5 text-xs md:text-sm xl:text-lg select-none text-center font-light`}>Discover interactive experiences, creative tools, and little surprises designed to make your time here more interesting.</p>
+        
+        <div
+          className="activity-wave-hover-target group relative isolate inline-flex transition-transform duration-300 hover:scale-105"
+          onPointerMove={(event) => {
+            const blendLayer = hoverCircleRef.current;
+            const bounds = event.currentTarget.getBoundingClientRect();
 
-          <span className="transition-transform duration-300 group-hover:translate-x-1">
-            →
-          </span>
-        </a>
+            if (blendLayer) {
+              const scaleX = bounds.width / event.currentTarget.offsetWidth;
+              const scaleY = bounds.height / event.currentTarget.offsetHeight;
+              blendLayer.style.left = `${(event.clientX - bounds.left) / scaleX}px`;
+              blendLayer.style.top = `${(event.clientY - bounds.top) / scaleY}px`;
+            }
+          }}
+        >
+          <a
+            href={href}
+            className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white/85 px-7 py-3.5 text-sm font-medium text-neutral-800 shadow-[0_4px_25px_rgba(0,0,0,0.08)] backdrop-blur-md transition-all duration-300 hover:bg-white hover:shadow-[0_8px_35px_rgba(0,0,0,0.13)]"
+          >
+            Explore Activities
+
+            <span className="transition-transform duration-300 group-hover:translate-x-1">
+              →
+            </span>
+          </a>
+          <span
+            ref={hoverCircleRef}
+            className="activity-wave-hover-blend pointer-events-none absolute z-10 rounded-full"
+            aria-hidden="true"
+          />
+        </div>
       </div>
     </div>
   );
