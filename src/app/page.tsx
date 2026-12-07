@@ -6,17 +6,18 @@ import { useState, useEffect } from "react";
 import { works } from "@/data/work";
 import { techStackList } from "@/data/techStack";
 import { useRouter } from "next/navigation";
-import { motion, useScroll, useMotionValueEvent, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useMotionValueEvent, useTransform } from 'framer-motion';
 import axios from "axios";
 import ReactLenis from 'lenis/react';
 import { ArticleType as ArticleListItem } from '@/types/Article';
-import { IoMdShare } from "react-icons/io";
+import { IoIosArrowDown, IoMdShare } from "react-icons/io";
 import Footer from "@/components/Footer";
 import ActivityWave from "@/components/ActivityWave";
 
 function page() {
 
   const [allArticles, setAllArticles] = useState<ArticleListItem[] | []>([]);
+  const [openTechStackItems, setOpenTechStackItems] = useState<number[]>([]);
   const router = useRouter();
 
   useEffect(() => {
@@ -96,9 +97,28 @@ function page() {
 
             <div className={`w-full px-3 lg:px-6 h-auto mt-5 md:mt-10 grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 justify-items-center gap-4`}>
               {techStackList.map((item, index) => {
-                return <motion.div initial={{ filter: "blur(20px)" }} whileInView={{ filter: "blur(0px)" }} transition={{ delay: 0.3, duration: 0.4, ease: "easeInOut" }} viewport={{ once: true }} key={index} className={`w-full rounded-xl bg-[#e4e4e4] flex flex-col justify-start items-center py-2 px-5`}>
-                  <p className={`w-full text-center font-Red-Hat-Display font-bold text-lg border-b border-b-zinc-400 pb-4`}>{item.title}</p>
-                  <p className={`w-full text-center font-Red-Hat-Display text-sm pt-5 pb-4 px-4`}>{item.items}</p>
+                const isOpen = openTechStackItems.includes(index);
+
+                return <motion.div initial={{ filter: "blur(20px)" }} whileInView={{ filter: "blur(0px)" }} transition={{ delay: 0.3, duration: 0.4, ease: "easeInOut" }} viewport={{ once: true }} key={index} className={`w-full rounded-xl bg-[#e4e4e4] flex flex-col justify-start items-center py-2 pt-5 px-5`}>
+                  <div className={`w-full md:hidden`}>
+                    <button type="button" aria-expanded={isOpen} aria-controls={`tech-stack-items-${index}`} onClick={() => setOpenTechStackItems((items) => isOpen ? items.filter((itemIndex) => itemIndex !== index) : [...items, index])} className={`relative w-full text-center font-Red-Hat-Display font-bold text-lg pb-4 cursor-pointer`}>
+                      {item.title}
+                      <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.25, ease: "easeInOut" }} className={`absolute right-0 top-1`}>
+                        <IoIosArrowDown />
+                      </motion.span>
+                    </button>
+                    <div id={`tech-stack-items-${index}`} aria-hidden={!isOpen}>
+                      <AnimatePresence initial={false}>
+                        {isOpen && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: "easeInOut" }} className={`w-full overflow-hidden`}>
+                          <p className={`w-full text-center font-Red-Hat-Display text-sm border-t border-t-zinc-400 pt-5 pb-4 px-4`}>{item.items}</p>
+                        </motion.div>}
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                  <div className={`hidden w-full md:flex flex-col justify-start items-center`}>
+                    <p className={`w-full text-center font-Red-Hat-Display font-bold text-lg border-b border-b-zinc-400 pb-4`}>{item.title}</p>
+                    <p className={`w-full text-center font-Red-Hat-Display text-sm pt-5 pb-4 px-4`}>{item.items}</p>
+                  </div>
                 </motion.div>
               })}
             </div>
