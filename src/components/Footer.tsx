@@ -27,8 +27,8 @@ function Footer() {
                 <span onClick={() => navigate('https://github.com/isudiptodas')} className={`text-xl md:text-2xl lg:text-3xl text-white z-40 cursor-pointer`}><FaGithub /></span>
                 <span onClick={() => navigate('https://www.linkedin.com/in/sudiptodas-developer')} className={`text-xl md:text-2xl lg:text-3xl text-white z-40 cursor-pointer`}><FaLinkedin /></span>
                 <span onClick={() => navigate('https://www.x.com/isudiptodas')} className={`text-xl md:text-2xl lg:text-3xl text-white z-40 cursor-pointer`}><FaSquareXTwitter /></span>
-                <span onClick={() => navigate('https://www.instagram.com/triadmotion.cinema')} className={`text-xl md:text-2xl lg:text-4xl text-white z-40 cursor-pointer`}><IoLogoInstagram /></span>
-                <span onClick={() => navigate('https://www.youtube.com/@triadmotion.cinema')} className={`text-xl md:text-2xl lg:text-4xl text-white z-40 cursor-pointer`}><FaYoutube /></span>
+                <span onClick={() => navigate('https://www.instagram.com/isudiptodas')} className={`text-xl md:text-2xl lg:text-4xl text-white z-40 cursor-pointer`}><IoLogoInstagram /></span>
+                <span onClick={() => navigate('https://www.youtube.com/@isudiptodas')} className={`text-xl md:text-2xl lg:text-4xl text-white z-40 cursor-pointer`}><FaYoutube /></span>
             </div>
         </>
     )

@@ -5,7 +5,7 @@ export const activities = [
     href: "/activity/garden-name",
     image: `/activity/garden-name.webp`,
     category: `general`
-  }, 
+  },
   {
     name: "Fluid Simulation",
     description: "Touch the invisible surface.",
