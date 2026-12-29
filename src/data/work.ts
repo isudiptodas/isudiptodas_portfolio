@@ -15,7 +15,7 @@ export const works = [
         link: `/photography`
     },
     {
-        title: `Cinematography`,
+        title: `Video`,
         image: `/assets/work-background/video.webp`,
         link: `/video`
     },

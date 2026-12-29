@@ -1,4 +1,4 @@
-    export const videoLinks = [
+export const videoLinks = [
     {
         id: 1,
         title: "Life is Cinematic",
@@ -187,6 +187,90 @@
         orientation: `16:9`,
         link: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/videos/ai-videos/lanka-dahan.mp4`,
         thumbnail: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/thumbnails/lanka-dahan.jpeg`
+    },
+    {
+        id: 7,
+        title: "Hanuman Incursion",
+        description: `Inspired by the concept of multiversal incursions from Avengers: Doomsday, this is my own imagination of a moment where even the strongest must push beyond their limits.
+
+        MUSIC & COPYRIGHT NOTICE:
+        The music used in this video is copyrighted material, and I fully respect the rights of the original creators and copyright owners.
+
+        I have included proper credits for the songs in my video description and have not claimed ownership of any of the music. I am using these songs only as part of my own cinematic project to showcase my filmmaking, editing, and storytelling skills.
+
+        I have no intention to commercially use, sell, monetize, or claim ownership of these songs. I am also not trying to represent the music as my own work.
+
+        CREDITS:
+        Song Name: Varanasi: The Arrival (Audio)
+        From Movie: Varanasi
+        Cast : Mahesh Babu, Priyanka Chopra Jonas, Prithviraj Sukumaran 
+        An SS Rajamouli film
+        Music: M. M. Keeravaani 
+        Producers: KL Narayana, SS Karthikeya
+        Banners: Sri Durga Arts, Showing Business`,
+        category: 'AI Filmmaking',
+        date: `December 28, 2026`,
+        orientation: `16:9`,
+        link: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/videos/ai-videos/hanuman-incursion.mp4`,
+        thumbnail: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/thumbnails/hanuman-incursion.png`
+    },
+    {
+        id: 8,
+        title: "Veezha Veera - Gym Style",
+        description: `A lyrical-style gym edit featuring Argha Banik capturing the energy, dedication and intensity of a workout session. 
+        The video focuses on the little details of fitness, from lifting weights to pushing limits, bringing together the raw effort and passion that go into every workout.
+
+        MUSIC & COPYRIGHT NOTICE:
+        The music used in this video is copyrighted material, and I fully respect the rights of the original creators and copyright owners.
+
+        I have included proper credits for the songs in my video description and have not claimed ownership of any of the music. I am using these songs only as part of my own cinematic project to showcase my filmmaking, editing, and storytelling skills.
+
+        I have no intention to commercially use, sell, monetize, or claim ownership of these songs. I am also not trying to represent the music as my own work.
+
+        CREDITS: 
+        Song Name: Veezha Veera (from movie "OM-Chapter 1")
+        Music Composed, Sung & Produced by: Sai Abhyankkar
+        Lyricist: Arun Srinivasan
+        Singers: Tippu, Sai Abhyankkar
+        Backing Vocals: Narayanan Ravishankar, Yogi Sekar
+        Female Vocals: Narmadha, Sivaranjani`,
+        category: 'Experimental',
+        date: `December 26, 2026`,
+        orientation: `16:9`,
+        link: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/videos/argha-gym-veezha-veera.mp4`,
+        thumbnail: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/thumbnails/argha-gym-veezha-veera.png`
+    },
+    {
+        id: 9,
+        title: "Malang - Christmas Night",
+        description: `A short romantic video capturing a couple enjoying their Christmas Eve together. 
+        From walking hand in hand and exploring the streets to talking, laughing and spending time with each other, the video captures the simple joy of being together and making beautiful memories on a special night
+
+        MUSIC & COPYRIGHT NOTICE:
+        The music used in this video is copyrighted material, and I fully respect the rights of the original creators and copyright owners.
+
+        I have included proper credits for the songs in my video description and have not claimed ownership of any of the music. I am using these songs only as part of my own cinematic project to showcase my filmmaking, editing, and storytelling skills.
+
+        I have no intention to commercially use, sell, monetize, or claim ownership of these songs. I am also not trying to represent the music as my own work.
+
+        CREDITS: 
+        Song Name : Malang Title Track
+        Music  : Ved Sharma
+        Singer : Ved Sharma
+        Lyrics : Kunaal Vermaa & Haarsh Limbachiyaa
+        Music Arranged & Programmed by Dj Phukan & Akull
+        Guitars: Ankur Mukherjee
+        Music co-ordinator: Francis Rodrigues
+        Recorded at AMV by Rahul Sharma at NeoSound By Pankaj Bora
+        Vocals recorded at Musicwale Studio
+        Mixed and Mastered by Eric Pillai (Future Sound of Bombay)
+        Assistant Engineer Michael Edwin Pillai
+        Music Label: T-Series`,
+        category: 'Experimental',
+        date: `December 26, 2026`,
+        orientation: `16:9`,
+        link: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/videos/argha-diya-christmas-2026.mp4`,
+        thumbnail: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/thumbnails/argha-diya-christmas-2026.png`
     },
 ];
 

@@ -6,8 +6,10 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
     FaArrowLeft,
-    FaArrowRight, 
+    FaArrowRight,
     FaChevronDown,
+    FaCompress,
+    FaExpand,
     FaPause,
     FaPlay,
     FaTimes,
@@ -50,6 +52,7 @@ function Page() {
     );
     const carouselRefs = useRef<Record<string, HTMLDivElement | null>>({});
     const videoRef = useRef<HTMLVideoElement | null>(null);
+    const videoContainerRef = useRef<HTMLDivElement | null>(null);
     const controlsHideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const [activeIndexes, setActiveIndexes] = useState<Record<string, number>>({});
     const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
@@ -60,6 +63,7 @@ function Page() {
     const [videoDuration, setVideoDuration] = useState(0);
     const [videoVolume, setVideoVolume] = useState(1);
     const [videoIsMuted, setVideoIsMuted] = useState(false);
+    const [videoIsFullscreen, setVideoIsFullscreen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedOrientation, setSelectedOrientation] = useState<string>(orientations[0] ?? "16:9");
     const [orientationMenuIsOpen, setOrientationMenuIsOpen] = useState(false);
@@ -95,6 +99,10 @@ function Page() {
 
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") {
+                if (document.fullscreenElement || videoIsFullscreen) {
+                    if (document.fullscreenElement) void document.exitFullscreen();
+                    return;
+                }
                 if (controlsHideTimeoutRef.current) {
                     clearTimeout(controlsHideTimeoutRef.current);
                     controlsHideTimeoutRef.current = null;
@@ -107,7 +115,16 @@ function Page() {
 
         window.addEventListener("keydown", handleKeyDown);
         return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [selectedVideo]);
+    }, [selectedVideo, videoIsFullscreen]);
+
+    useEffect(() => {
+        const handleFullscreenChange = () => {
+            setVideoIsFullscreen(document.fullscreenElement === videoContainerRef.current);
+        };
+
+        document.addEventListener("fullscreenchange", handleFullscreenChange);
+        return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    }, []);
 
     useEffect(() => () => {
         if (controlsHideTimeoutRef.current) clearTimeout(controlsHideTimeoutRef.current);
@@ -200,6 +217,21 @@ function Page() {
         }
     };
 
+    const toggleVideoFullscreen = async () => {
+        const player = videoContainerRef.current;
+        if (!player) return;
+
+        try {
+            if (document.fullscreenElement === player) {
+                await document.exitFullscreen();
+            } else {
+                await player.requestFullscreen();
+            }
+        } catch (error) {
+            console.error("Unable to toggle video fullscreen.", error);
+        }
+    };
+
     return (
         <main className="relative min-h-screen overflow-hidden bg-[#0b0b0b] pb-28 text-white">
             <p className="absolute left-1/2 top-7 -translate-x-1/2 select-none font-Red-Hat-Display text-[10px] tracking-[0.3rem] text-white md:text-sm">
@@ -209,18 +241,11 @@ function Page() {
             <header className="mx-auto mt-24 w-[90%] max-w-6xl">
                 <div className={`w-full flex justify-center items-center mb-4`}>
                     <p className="mb-4 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-Red-Hat-Display text-[9px] uppercase tracking-[0.22em] text-white/55 md:text-[10px]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
-                    Film &amp; video
-                </p>
+                        <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
+                        Film &amp; video
+                    </p>
                 </div>
-                <h1 className="font-Horizon text-3xl leading-tight text-white md:text-5xl">
-                    Stories in motion.
-                </h1>
-                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-Red-Hat-Display text-xs text-white/45 md:text-sm">
-                    <p>Cinematic experiments, short films, and moments captured along the way.</p>
-                    <span className="hidden h-1 w-1 rounded-full bg-white/35 md:block" />
-                    <p>{videoLinks.length} films</p>
-                </div>
+                <p className={`w-full select-none mt-2 text-center text-white font-Red-Hat-Display font-semibold text-xl md:text-4xl xl:text-5xl`}>Stories in motion.</p>
             </header>
 
             <div className="mx-auto mb-10 mt-8 flex w-[90%] max-w-6xl items-center justify-start">
@@ -325,18 +350,16 @@ function Page() {
                                                 opacity: 1,
                                             }}
                                             transition={{ type: "spring", stiffness: 260, damping: 28 }}
-                                            className={`group relative shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-[#151515] p-2 shadow-lg shadow-black/20 transition-colors hover:border-white/25 ${
-                                                selectedOrientation === "9:16"
-                                                    ? "w-[45vw] md:w-[28vw] lg:w-[22vw]"
-                                                    : "w-[75vw] md:w-[50vw] lg:w-[40vw]"
-                                            }`}
+                                            className={`group relative shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-[#151515] p-2 shadow-lg shadow-black/20 transition-colors hover:border-white/25 ${selectedOrientation === "9:16"
+                                                    ? "w-[40vw] md:w-[25vw] lg:w-[20vw]"
+                                                    : "w-[65vw] md:w-[42vw] lg:w-[34vw]"
+                                                }`}
                                         >
                                             <button
                                                 type="button"
                                                 onClick={() => openVideo(video)}
-                                                className={`relative block w-full overflow-hidden rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
-                                                    selectedOrientation === "9:16" ? "aspect-[9/16]" : "aspect-video"
-                                                }`}
+                                                className={`relative block w-full overflow-hidden rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${selectedOrientation === "9:16" ? "aspect-[9/16]" : "aspect-video"
+                                                    }`}
                                                 aria-label={`Play ${video.title}`}
                                             >
                                                 <img
@@ -427,10 +450,13 @@ function Page() {
                         >
                             <div className="flex min-h-0 min-w-0 flex-col justify-start">
                                 <div
-                                    className={`group relative mx-auto overflow-hidden rounded-[1.5rem] bg-neutral-900 md:rounded-[2rem] ${selectedVideo.orientation === "9:16"
-                                        ? "aspect-[9/16] h-[55vh] w-auto max-w-full md:h-[65vh]"
-                                        : "aspect-video w-full"
-                                    }`}
+                                    ref={videoContainerRef}
+                                    className={`group relative mx-auto overflow-hidden rounded-[1.5rem] bg-neutral-900 md:rounded-[2rem] ${videoIsFullscreen
+                                        ? "aspect-auto h-screen w-screen max-w-none rounded-none"
+                                        : selectedVideo.orientation === "9:16"
+                                            ? "aspect-[9/16] h-[55vh] w-auto max-w-full md:h-[65vh]"
+                                            : "aspect-video w-full"
+                                        }`}
                                     onMouseEnter={() => revealVideoControls()}
                                     onMouseMove={() => revealVideoControls()}
                                     onClick={() => {
@@ -511,7 +537,7 @@ function Page() {
                                                 className="mb-3 h-1.5 w-full cursor-pointer accent-white"
                                                 aria-label="Video position"
                                             />
-                                            <div className="flex items-center gap-3 md:gap-4">
+                                            <div className="flex items-center gap-1 md:gap-4">
                                                 <button
                                                     type="button"
                                                     onClick={() => {
@@ -531,7 +557,7 @@ function Page() {
                                                 <span className="shrink-0 font-Red-Hat-Display text-xs tabular-nums text-white/85">
                                                     {formatTime(videoCurrentTime)} <span className="text-white/45">/</span> {formatTime(videoDuration)}
                                                 </span>
-                                                <div className="ml-auto flex items-center gap-2">
+                                                <div className="ml-auto flex items-center gap-1 md:gap-2">
                                                     <button
                                                         type="button"
                                                         onClick={() => {
@@ -557,9 +583,17 @@ function Page() {
                                                             videoElement.volume = nextVolume;
                                                             videoElement.muted = nextVolume === 0;
                                                         }}
-                                                        className="h-1 w-14 cursor-pointer accent-white md:w-20"
+                                                        className="h-1 w-8 cursor-pointer accent-white md:w-20"
                                                         aria-label="Video volume"
                                                     />
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => void toggleVideoFullscreen()}
+                                                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+                                                        aria-label={videoIsFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+                                                    >
+                                                        {videoIsFullscreen ? <FaCompress /> : <FaExpand />}
+                                                    </button>
                                                 </div>
                                             </div>
                                         </motion.div>
