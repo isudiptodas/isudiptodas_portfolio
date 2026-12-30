@@ -272,6 +272,29 @@ export const videoLinks = [
         link: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/videos/argha-diya-christmas-2026.mp4`,
         thumbnail: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/thumbnails/argha-diya-christmas-2026.png`
     },
+    {
+        id: 10,
+        title: "Rama's Exile",
+        description: `An AI filmmaking project inspired by the movie Ramayana part 1, focusing on the scene of Lord Rama’s exile from Ayodhya. The video explores this iconic moment through cinematic visuals and my own scene imagination.
+
+        MUSIC & COPYRIGHT NOTICE:
+        The music used in this video is copyrighted material, and I fully respect the rights of the original creators and copyright owners.
+
+        I have included proper credits for the songs in my video description and have not claimed ownership of any of the music. I am using these songs only as part of my own cinematic project to showcase my filmmaking, editing, and storytelling skills.
+
+        I have no intention to commercially use, sell, monetize, or claim ownership of these songs. I am also not trying to represent the music as my own work.
+
+        CREDITS:
+        CREDITS:
+        Song Name: Rama Theme (from move "Ramayana Part 1")
+        Music Composer: Hans Zimmer and A.R. Rahman
+        Label: Sony Music Entertainment`,
+        category: 'AI Filmmaking',
+        date: `December 30, 2026`,
+        orientation: `16:9`,
+        link: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/videos/ai-videos/rama's-exile.mp4`,
+        thumbnail: `https://pub-58453830eabd4f998f2f0968fb6b8d43.r2.dev/thumbnails/rama's-exile.png`
+    },
 ];
 
 
